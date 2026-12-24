@@ -37,6 +37,21 @@ A style is a choice, not an upgrade. Trends age: check recent references when se
 | Collage | cutouts, texture, hand marks | creators, food |
 | Kinetic type | type as image and motion | campaigns |
 
+## Glass done right
+Most failed glass is a pale card over a smooth gradient, where the blur has nothing to show.
+
+- Put something worth blurring behind it: distinct color shapes or imagery with edges, partly covered by the panel
+- Translucent fill, roughly 5 to 25% white; more where text needs it
+- `backdrop-filter: blur(12px to 20px) saturate(160% to 180%)`, plus the `-webkit-` form for older Safari
+- 1px light border, brighter on the top edge, and a soft shadow
+- On a busy or bright backdrop, add `brightness()` below 1 or a darker tint until text passes contrast at the worst spot
+- An ancestor with `opacity`, `filter`, `mask`, `clip-path`, `backdrop-filter` or `mix-blend-mode` limits what gets blurred. Do not nest glass inside glass
+- Without support, fall back to a nearly solid fill
+- Few, small glass surfaces; do not animate the blur
+
+## Liquid glass on the web
+Clearer and livelier than frosted glass: little blur (2 to 6px), high saturation, pill or very round shapes, bright inner highlights on the rim and shapes with edges behind. True lensing needs SVG displacement or WebGL and support varies, so treat CSS as an imitation and say so.
+
 ## Hybrids
 Combine one **structure** (how it is laid out and behaves) with one **accent** (surface or mood). More than that loses identity.
 
@@ -49,6 +64,7 @@ Combine one **structure** (how it is laid out and behaves) with one **accent** (
 | Swiss + neo-brutalism | strict grid with hard accents | studios, events |
 | Editorial + aurora | serif reading with soft color heroes | brands, launches |
 | Dark premium + aurora | dark base with glowing accents | AI and creative tools |
+| Glass + liquid shapes | frosted panels over slow fluid blobs | music, launches, onboarding |
 | Material + neumorphism | standard controls, soft surfaces on a few panels | smart home, audio |
 | Retro terminal + minimal | monospace identity, clean layout | developer tools |
 
@@ -80,6 +96,3 @@ Every choice must fit the audience and the others. Keep one memorable trait and 
 - Would it look wrong on another product? If it fits anything, it is generic.
 
 A style that fails a point is adjusted before it is shown.
-
-## Signs of generic design
-Cream with terracotta, or near black with acid green; identical rounded cards with the same shadow; decorative gradients; all-caps label over every section; numbering without a sequence; the same fade on everything. Fine only when asked for.

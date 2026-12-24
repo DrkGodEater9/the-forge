@@ -28,6 +28,10 @@ description: Complete UI and UX guide for organizing information and making inte
 
 Read what the task needs. These are defaults backed by research, not laws: when the user's context argues otherwise, say why. Keep the project's design system. Real user testing beats any guideline, so suggest it for important flows.
 
+## Generic layout
+
+Interfaces look machine made when structure ignores the content. Avoid: everything centered; identical cards in threes; a label above every heading; sections all the same size; big numbers that inform no decision; emoji as icons; filler or invented copy. Shape each screen around the real objects, words and data of this product, and give the most important thing clearly more weight.
+
 ## Auditing
 
 List problems by severity (blocks the task, slows it, cosmetic), each with where it happens, the principle it breaks and the fix.

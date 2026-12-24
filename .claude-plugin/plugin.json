@@ -1,6 +1,6 @@
 {
   "name": "forge",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Development setup with opinionated criteria that stay out of the model's way.",
   "author": { "name": "DrkGodEater9" }
 }

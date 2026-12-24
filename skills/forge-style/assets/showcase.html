@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style options</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.45 system-ui,sans-serif;background:#ececea;color:#1b1b1a;padding:24px 16px 48px}
+main{max-width:1200px;margin:auto}
+h1{font-size:1.5rem}
+.lead{color:#55554f;max-width:62ch;margin:6px 0 14px}
+.swatches{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;font-size:12px}
+.swatches span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:5px;vertical-align:-2px;background:var(--c);border:1px solid #0003}
+h2{font-size:1.05rem;margin:26px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+figure{cursor:pointer}
+figure:focus-visible{outline:3px solid #1b1b1a;outline-offset:3px}
+figcaption{padding-top:6px;font-size:13px;color:#55554f}
+figcaption b{display:block;color:#1b1b1a;font-size:14px}
+figcaption em{display:block;font-style:normal;color:#1b1b1a;font-weight:600}
+dialog{border:0;border-radius:8px;padding:16px;width:min(420px,94vw);margin:auto;background:#ececea}
+dialog::backdrop{background:#000a}
+dialog .screen{height:auto;min-height:380px;zoom:1.2}
+dialog button.close{margin-top:10px;padding:8px 14px}
+
+/* mini screen: every style restyles this same structure */
+.screen{--r:8px;height:325px;overflow:hidden;padding:14px;display:flex;flex-direction:column;gap:9px;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;border-radius:6px;border:1px solid #0000001f}
+.top{display:flex;justify-content:space-between;gap:8px;font-size:11px;opacity:.85}
+.screen h3{font-size:19px;line-height:1.15}
+.sub{font-size:12px;opacity:.85}
+.tiles{display:grid;gap:7px}
+.tile{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:var(--r);background:var(--surface);color:var(--ink);font-size:12px}
+.tile b{white-space:nowrap}
+.actions{display:flex;gap:8px;margin-top:auto}
+.actions i{font-style:normal;font-size:12px;font-weight:600;padding:8px 12px;border-radius:var(--r);white-space:nowrap}
+.actions .a{background:var(--primary);color:var(--on-primary)}
+.actions .b{border:1px solid currentColor}
+
+/* dark base shared by dark styles */
+.dark,.term,.cyber,.retro,.aurora{--bg:color-mix(in srgb,var(--primary) 14%,#0c0c0e);--surface:color-mix(in srgb,var(--primary) 20%,#19191d);--ink:#f1f1ee}
+
+.material{--r:14px}.material .tile{box-shadow:0 1px 3px #0004,0 3px 8px #0002}.material .actions .a{border-radius:20px;box-shadow:0 2px 6px #0005}
+.acrylic{background:linear-gradient(135deg,var(--primary),var(--accent));color:var(--on-primary)}
+.glass{position:relative;isolation:isolate;--r:16px;--bg:color-mix(in srgb,var(--primary) 45%,#0a0f14);background:var(--bg);color:#fff}
+.glass::before,.glass::after{content:"";position:absolute;z-index:-1;border-radius:50%}
+.glass::before{width:170px;height:170px;right:-42px;top:108px;background:var(--accent)}
+.glass::after{width:190px;height:190px;left:-70px;bottom:-30px;background:color-mix(in srgb,var(--primary) 70%,#7fffe0)}
+.glass .tile,.glass .actions .b,.glass.bento .tile:first-child{background:linear-gradient(135deg,#ffffff30,#ffffff0d);color:#fff;border:1px solid #ffffff40;border-top-color:#ffffff80;box-shadow:0 8px 22px #0004;-webkit-backdrop-filter:blur(14px) saturate(180%) brightness(.52);backdrop-filter:blur(14px) saturate(180%) brightness(.52);text-shadow:0 1px 2px #0007}
+.glass .actions .a{background:#fff;color:#111}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass .tile,.glass .actions .b,.glass.bento .tile:first-child{background:#10181ee6}}
+.liquid{position:relative;isolation:isolate;background:var(--bg);--r:24px}
+.liquid::before,.liquid::after{content:"";position:absolute;z-index:-1}
+.liquid::before{width:180px;height:180px;right:-50px;top:96px;background:var(--accent);border-radius:58% 42% 37% 63%/45% 55% 45% 55%}
+.liquid::after{width:200px;height:200px;left:-80px;bottom:-40px;background:var(--primary);border-radius:40% 60% 65% 35%/55% 40% 60% 45%}
+.liquid .tile,.liquid .actions i{background:linear-gradient(165deg,#ffffffb8,#ffffff66 45%,#ffffff8c);color:#10151a;border:1px solid #ffffffd9;border-radius:30px;box-shadow:inset 0 2px 2px #fff,inset 0 -10px 16px #ffffff80,inset 10px 0 18px #ffffff40,0 10px 24px #0003;-webkit-backdrop-filter:blur(5px) saturate(220%);backdrop-filter:blur(5px) saturate(220%)}
+.liquid .tile{padding-inline:14px}
+.liquid .actions .a{background:color-mix(in srgb,var(--primary) 85%,transparent);color:var(--on-primary)}
+/* glass on liquid: glass panels over moving fluid shapes */
+.glass.flow::before{width:200px;height:170px;border-radius:58% 42% 37% 63%/45% 55% 45% 55%;animation:flow 9s ease-in-out infinite alternate}
+.glass.flow::after{border-radius:40% 60% 65% 35%/55% 40% 60% 45%;animation:flow 11s ease-in-out infinite alternate-reverse}
+@keyframes flow{to{border-radius:38% 62% 60% 40%/62% 38% 62% 38%;transform:translate(-18px,14px) rotate(24deg)}}
+@media (prefers-reduced-motion:reduce){.glass.flow::before,.glass.flow::after{animation:none}}
+.neu{--r:14px;--surface:var(--bg)}
+.neu .tile,.neu .actions i{box-shadow:4px 4px 9px #0000002e,-4px -4px 9px #fffc}
+.neu .actions .b{border:0}
+.clay{--r:22px}
+.clay .tile,.clay .actions i{border:0;box-shadow:0 6px 12px #0002,inset -3px -4px 8px #0001,inset 3px 4px 8px #fff}
+.clay .actions .a{box-shadow:0 6px 12px #0003,inset -3px -4px 8px #0003,inset 3px 4px 8px #fff6}
+.clay .tile:nth-child(2){background:color-mix(in srgb,var(--accent) 22%,var(--surface))}
+.skeu{background:linear-gradient(#0000,#00000014),var(--bg)}
+.skeu .tile{background:linear-gradient(var(--surface),color-mix(in srgb,var(--surface) 86%,#000));border:1px solid #0004;box-shadow:inset 0 1px #fff,0 2px 4px #0003}
+.skeu .actions i{border:1px solid #0006;box-shadow:inset 0 1px #fff7,0 3px 0 #0005;background-image:linear-gradient(#fff3,#0002)}
+.neobrutal{--r:0}
+.neobrutal .tile,.neobrutal .actions i{border:2.5px solid #111;box-shadow:4px 4px 0 #111}
+.neobrutal .tile:nth-child(2){background:var(--accent);color:var(--on-accent)}
+.neobrutal h3{font-weight:900}
+.brutal{font-family:"Times New Roman",serif;--r:0;background:#fff;color:#000}
+.brutal .tile{background:none;color:#000;border-bottom:1px solid #000;padding-inline:0}
+.brutal h3{font-size:24px;font-weight:400;text-transform:uppercase}
+.brutal .actions i{border:1px solid #000;background:#fff;color:var(--primary);text-decoration:underline}
+.minimal{background:var(--surface);padding:22px;gap:12px}
+.minimal .tile{background:none;padding:2px 0}.minimal h3{font-weight:500}.minimal .actions .b{border:0}
+.swiss{font-family:Helvetica,Arial,sans-serif;--r:0;background:var(--surface)}
+.swiss h3{font-size:23px;font-weight:700;letter-spacing:-.03em}
+.swiss .top{border-bottom:5px solid var(--primary);padding-bottom:6px}
+.swiss .tile{background:none;border-top:1px solid var(--ink);padding-inline:0}
+.editorial{font-family:Georgia,serif;background:var(--surface)}
+.editorial h3{font-size:28px;font-weight:400;font-style:italic;color:var(--primary)}
+.editorial .tiles{grid-template-columns:repeat(3,1fr);gap:0}
+.editorial .tile{flex-direction:column;background:none;border-left:1px solid #8886;border-radius:0}
+.bento{--r:14px}.bento h3{font-size:18px}.bento .tile{padding:6px 10px}
+.bento .tiles{grid-template-columns:1fr 1fr}
+.bento .tile{flex-direction:column;justify-content:flex-end}
+.bento .tile:first-child{grid-column:1/-1;background:var(--primary);color:var(--on-primary);min-height:58px}
+.aurora{background:radial-gradient(circle at 15% 10%,color-mix(in srgb,var(--primary) 75%,transparent),transparent 55%),radial-gradient(circle at 90% 35%,color-mix(in srgb,var(--accent) 60%,transparent),transparent 55%),#0d0d12}
+.maximal{background:repeating-linear-gradient(45deg,var(--accent) 0 14px,var(--primary) 14px 28px);color:var(--on-primary);--r:4px}
+.maximal h3{font-size:24px;font-weight:900;background:var(--surface);color:var(--ink);padding:4px 8px;transform:rotate(-2deg)}
+.maximal .top,.maximal .sub{background:#000c;color:#fff;padding:2px 6px}
+.maximal .tile{border:2px dashed var(--ink)}.maximal .actions i{background:#000;color:#fff;border:0}
+.y2k{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 45%,#fff),color-mix(in srgb,var(--primary) 45%,#fff));color:#141428;font-family:"Trebuchet MS",sans-serif;--r:20px}
+.y2k .tile,.y2k .actions i{background:linear-gradient(#fff,#cfd4e4 48%,#aeb6cc 52%,#eef0f7);color:#141428;border:1px solid #6d7390}
+.y2k h3{font-size:23px;text-shadow:2px 2px #fff}
+.term{font-family:ui-monospace,Consolas,monospace;--r:0;--bg:#0c0f0c;--ink:color-mix(in srgb,var(--accent) 45%,#e8ffe8);color:var(--ink)}
+.term .tile{background:none;border:1px dashed currentColor}.term h3::before{content:"> "}
+.term .actions .a{background:var(--ink);color:#0c0f0c}
+.organic{background:color-mix(in srgb,var(--accent) 12%,var(--bg));--r:40px 18px 36px 20px;font-family:"Gill Sans",Optima,sans-serif}
+.organic .actions i{border-radius:30px}
+.spatial{perspective:600px;background:linear-gradient(var(--bg),color-mix(in srgb,var(--primary) 25%,var(--bg)));--r:12px}
+.spatial .tile{transform:rotateX(14deg) rotateY(-12deg);box-shadow:8px 14px 18px #0003}
+.flat2{--r:8px}.flat2 .tile{box-shadow:0 1px 2px #0002;border:1px solid #0001}
+.acrylic .tile,.acrylic .top{background:color-mix(in srgb,var(--surface) 88%,transparent);color:var(--ink);backdrop-filter:blur(20px)}
+.acrylic{--r:6px}.acrylic .top{padding:5px 8px;border-radius:6px}.acrylic .actions .a{background:var(--surface);color:var(--ink)}
+.glass.minimal{--bg:var(--surface);color:var(--ink)}
+.glass.minimal::before{width:96px;height:96px;right:18px;top:-30px}
+.glass.minimal::after{width:90px;height:90px;left:20px;top:-48px;bottom:auto;background:var(--primary)}
+.glass.minimal .top{padding:9px 11px;border-radius:12px;background:#ffffff73;border:1px solid #ffffffb3;box-shadow:0 6px 18px #0002;-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);opacity:1}
+.glass.minimal .tile{background:none;color:var(--ink);border:0;box-shadow:none;text-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.glass.minimal .actions .a{background:var(--primary);color:var(--on-primary)}
+.glass.minimal .actions .b{-webkit-backdrop-filter:none;backdrop-filter:none;background:none;border:0;color:var(--ink);box-shadow:none;text-shadow:none}
+.editorial.aurora h3{color:var(--ink)}
+.swiss.neobrutal .tile,.term.minimal .tile{padding:8px 10px}
+.dark .tile{border-top:1px solid #ffffff1f}.dark .actions .a{background:var(--accent);color:var(--on-accent)}
+.cyber{--r:0;font-family:"Arial Narrow",system-ui,sans-serif}
+.cyber .tile{border-left:3px solid var(--accent);clip-path:polygon(0 0,100% 0,100% 65%,95% 100%,0 100%)}
+.cyber h3{text-transform:uppercase;text-shadow:0 0 10px var(--accent),2px 0 var(--primary)}
+.cyber .actions .a{background:var(--accent);color:var(--on-accent);clip-path:polygon(8px 0,100% 0,100% 65%,92% 100%,0 100%,0 30%)}
+.retro{background:linear-gradient(#171033,color-mix(in srgb,var(--primary) 70%,#171033) 55%,var(--accent))}
+.retro h3{font-size:24px;font-style:italic;text-transform:uppercase;text-shadow:3px 3px var(--primary)}
+.retro .tile{background:#120c28d9;border:1px solid var(--accent)}
+.bauhaus{font-family:Futura,"Century Gothic",sans-serif;--r:0;background:#f2eee3;color:#141414}
+.bauhaus .top::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--accent)}
+.bauhaus .top span:first-child{margin-right:auto}
+.bauhaus .tile:nth-child(1){background:var(--primary);color:var(--on-primary)}
+.bauhaus .tile:nth-child(2){background:var(--accent);color:var(--on-accent);border-radius:0 30px 30px 0}
+.bauhaus .tile:nth-child(3){background:#141414;color:#fff}
+.pixel{font-family:ui-monospace,monospace;--r:0;letter-spacing:.02em}
+.pixel .tile,.pixel .actions i{border:0;box-shadow:0 -3px var(--ink),0 3px var(--ink),-3px 0 var(--ink),3px 0 var(--ink);margin-inline:3px}
+.collage{background:repeating-linear-gradient(0deg,#0000 0 21px,#00000012 21px 22px),#f4efe4;color:#22201c;font-family:"Comic Sans MS","Segoe Print",cursive;--r:2px}
+.collage h3{background:var(--accent);color:var(--on-accent);align-self:flex-start;padding:2px 10px;transform:rotate(-3deg)}
+.collage .tile{box-shadow:2px 3px 6px #0003;transform:rotate(1deg)}.collage .tile:nth-child(2){transform:rotate(-1.5deg)}
+.kinetic{background:var(--primary);color:var(--on-primary)}
+.kinetic h3{font-size:32px;font-weight:900;line-height:.9;letter-spacing:-.05em;text-transform:uppercase;animation:k 3s ease-in-out infinite alternate}
+.kinetic .actions .a{background:var(--ink);color:var(--surface)}
+@keyframes k{to{letter-spacing:.01em}}
+@media (prefers-reduced-motion:reduce){.kinetic h3{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<h1 id="title"></h1>
+<p class="lead" id="lead"></p>
+<div class="swatches" id="swatches"></div>
+<div id="sections"></div>
+</main>
+<dialog id="zoom"><div></div><button class="close" id="close"></button></dialog>
+
+<script>
+/* ===== EDIT ONLY THIS BLOCK ===== */
+const APP = {
+  lang: "en",
+  name: "App name",
+  context: "Home",
+  title: "Main screen title",
+  subtitle: "One real sentence about this screen",
+  items: [["First real item","Value"],["Second real item","Value"],["Third real item","Value"]],
+  primary: "Main action",
+  secondary: "Other action",
+  // Colors come from the product. Note where each one was taken from.
+  colors: { primary:"#2f5d50", accent:"#e0a526", bg:"#f4f5f2", surface:"#ffffff", ink:"#1d211f" },
+  colorSource: "Say where the palette comes from",
+  // Style ids from the list below, each with the reason it suits this product.
+  recommended: { minimal:"Why", bento:"Why", clay:"Why" },
+  labels: { heading:"Style options for", recommended:"Recommended", all:"All styles", hybrids:"Hybrids", fits:"Fits", watch:"Watch out", close:"Close", flow:"Glass on liquid", hint:"Same screen, same palette. Tap one to enlarge it." }
+};
+/* ===== END OF EDITABLE BLOCK ===== */
+
+// id: [name, fits, watch out]. Translate these texts when APP.lang is not English.
+const STYLES = {
+ flat:["Flat","Almost anything","Clickable things must look clickable"],
+ material:["Material","Android, many screens","Looking like a Google app"],
+ glass:["Glassmorphism","Accents, overlays, media","Contrast and blur cost"],
+ liquid:["Liquid glass","Native Apple apps","Only imitated on the web"],
+ neu:["Neumorphism","Control panels, small accents","Weak contrast"],
+ clay:["Claymorphism","Playful, kids, onboarding","Tiring in dense tools"],
+ skeu:["Skeuomorphism","Games, instruments","Heavy to maintain"],
+ neobrutal:["Neo-brutalism","Startups, creators","Noise with much data"],
+ brutal:["Brutalism","Art, statements","Can read as broken"],
+ minimal:["Minimalism","Focus tools, premium","Hiding what people need"],
+ swiss:["Swiss","Institutions, portfolios","Can feel cold"],
+ editorial:["Editorial","Content and stories","Slow to reach actions"],
+ bento:["Bento grid","Dashboards, overviews","Everything weighing the same"],
+ aurora:["Aurora","Creative products, heroes","Very common in AI output"],
+ maximal:["Maximalism","Events, fashion, youth","Losing hierarchy"],
+ y2k:["Y2K","Youth, consumer","Looking childish"],
+ term:["Retro terminal","Developer tools","Long reading"],
+ organic:["Organic","Wellness, food","Vagueness"],
+ spatial:["Spatial","Product showcases","Weight on phones"],
+ flat2:["Flat 2.0","Most products","Needs one distinctive detail"],
+ acrylic:["Acrylic","Native-feeling apps","Blur cost"],
+ dark:["Dark premium","Tools, media","Gray text that fades"],
+ cyber:["Cyberpunk","Games, events","Legibility"],
+ retro:["Retro-futurism","Music, launches","Novelty wears off"],
+ bauhaus:["Bauhaus","Culture, education","Color overload"],
+ pixel:["Pixel","Games, hobby projects","Small text"],
+ collage:["Collage","Creators, food","Clutter"],
+ kinetic:["Kinetic type","Campaigns","Motion fatigue"]
+};
+const HYBRIDS = [["bento","glass"],["minimal","glass"],["flat","clay"],["neobrutal","bento"],["swiss","neobrutal"],["editorial","aurora"],["dark","aurora"],["material","neu"],["term","minimal"]];
+
+const L = APP.labels, $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function on(hex){ const [r,g,b]=[1,3,5].map(i=>{const v=parseInt(hex.slice(i,i+2),16)/255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4}); const y=.2126*r+.7152*g+.0722*b; return 1.05/(y+.05)>(y+.05)/.05?"#ffffff":"#000000"; }
+const root = document.documentElement.style, C = APP.colors;
+for (const k in C) root.setProperty("--"+k, C[k]);
+root.setProperty("--on-primary", on(C.primary)); root.setProperty("--on-accent", on(C.accent));
+document.documentElement.lang = APP.lang;
+document.title = L.heading+" "+APP.name;
+$("title").textContent = L.heading+" "+APP.name;
+$("lead").textContent = APP.colorSource+". "+L.hint;
+$("swatches").innerHTML = Object.entries(C).map(([k,v])=>`<span style="--c:${esc(v)}">${esc(k)} ${esc(v)}</span>`).join("");
+
+const screen = cls => `<div class="screen ${cls}" aria-hidden="true"><div class="top"><span>${esc(APP.name)}</span><span>${esc(APP.context)}</span></div><h3>${esc(APP.title)}</h3><p class="sub">${esc(APP.subtitle)}</p><div class="tiles">${APP.items.map(([a,b])=>`<div class="tile"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}</div><div class="actions"><i class="a">${esc(APP.primary)}</i><i class="b">${esc(APP.secondary)}</i></div></div>`;
+const card = (cls,name,text,why) => `<figure tabindex="0">${screen(cls)}<figcaption><b>${esc(name)}</b>${why?`<em>${esc(why)}</em>`:""}${text}</figcaption></figure>`;
+const info = id => `${esc(L.fits)}: ${esc(STYLES[id][1])}. ${esc(L.watch)}: ${esc(STYLES[id][2])}.`;
+const section = (h,cards) => cards.length ? `<h2>${esc(h)}</h2><div class="grid">${cards.join("")}</div>` : "";
+$("sections").innerHTML =
+  section(L.recommended, Object.entries(APP.recommended).filter(([id])=>STYLES[id]).map(([id,why])=>card(id,STYLES[id][0],info(id),why))) +
+  section(L.all, Object.keys(STYLES).map(id=>card(id,STYLES[id][0],info(id)))) +
+  section(L.hybrids, [card("glass flow", L.flow || "Glass on liquid", ""), ...HYBRIDS.map(([a,b])=>card(a+" "+b, STYLES[a][0]+" + "+STYLES[b][0], ""))]);
+
+const zoom = $("zoom");
+$("close").textContent = L.close; $("close").onclick = () => zoom.close();
+const open = f => { zoom.firstElementChild.innerHTML = f.querySelector(".screen").outerHTML + f.querySelector("figcaption").outerHTML; zoom.showModal(); };
+document.addEventListener("click", e => { const f=e.target.closest("figure"); if(f && !zoom.contains(f)) open(f); });
+document.addEventListener("keydown", e => { if(e.key==="Enter" && e.target.tagName==="FIGURE") open(e.target); });
+</script>
+</body>
+</html>

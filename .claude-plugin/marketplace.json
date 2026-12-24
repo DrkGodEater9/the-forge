@@ -1,0 +1,11 @@
+{
+  "name": "the-forge",
+  "owner": { "name": "DrkGodEater9" },
+  "plugins": [
+    {
+      "name": "forge",
+      "source": "./",
+      "description": "Development setup with opinionated criteria that stay out of the model's way."
+    }
+  ]
+}

@@ -2,11 +2,14 @@
 
 Agent Skills that give AI coding assistants clear criteria for building software, activated when a task needs them.
 
+Each skill works on its own. Use one, a few or all of them together.
+
 ## Skills
 
 | Skill | What it does |
 |---|---|
 | [`forge-readme`](skills/forge-readme/SKILL.md) | Writes or audits a README: scans the project, states what it does up front and documents setup in full |
+| [`forge-spec`](skills/forge-spec/SKILL.md) | Spec-driven development sized to risk, with acceptance checks for every requirement |
 
 More are added one at a time, after review.
 
@@ -36,10 +39,16 @@ cd the-forge
 ./install.sh
 ```
 
-The script prints how many skills it installed and where. It copies them to `~/.agents/skills`, replacing earlier copies with the same name. To install somewhere else, pass the folder:
+The script prints how many skills it installed and where. It copies them to `~/.agents/skills`, replacing earlier copies with the same name. To install only some skills, name them:
 
 ```
-./install.sh path/to/skills
+./install.sh forge-readme
+```
+
+To install somewhere else:
+
+```
+SKILLS_DIR=path/to/skills ./install.sh
 ```
 
 ## Usage
@@ -62,5 +71,6 @@ git pull
 ## Adding a skill
 
 - One folder per skill in `skills/`, named `forge-<topic>`, with a `SKILL.md`.
+- A skill never requires another one. It may work alongside others.
 - Nothing in a skill depends on a specific assistant.
 - Add a line only for a failure that matters. Remove what the model already does well.

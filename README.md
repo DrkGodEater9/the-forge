@@ -11,6 +11,8 @@ Each skill works on its own. Use one, a few or all of them together.
 | [`forge-readme`](skills/forge-readme/SKILL.md) | Writes or audits a README: scans the project, states what it does up front and documents setup in full |
 | [`forge-spec`](skills/forge-spec/SKILL.md) | Spec-driven development sized to risk, with acceptance checks for every requirement |
 | [`forge-testing`](skills/forge-testing/SKILL.md) | Tests that can actually fail: unit, property-based, integration, end-to-end, load and mutation |
+| [`forge-style`](skills/forge-style/SKILL.md) | Recommends a visual style: named styles, hybrids and new ones built from layers, with a quality check |
+| [`forge-ux`](skills/forge-ux/SKILL.md) | UI and UX guide: information, components, flows, accessibility and mobile adaptation |
 
 More are added one at a time, after review.
 

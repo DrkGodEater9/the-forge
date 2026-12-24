@@ -20,20 +20,9 @@ Money, permissions, data loss and core rules get the most depth. Use the cheapes
 
 Skip a level that would catch nothing here, and say so. Use the project's runner and conventions, and check current official docs before adding a tool.
 
-## Layout
+## Where files go
 
-In a new project, one folder per type:
-
-```
-tests/
-  unit/          mirrors the source folders
-  integration/
-  e2e/
-  load/
-  fixtures/      shared data and helpers
-```
-
-Create a folder when it gets its first test, not before. If the project or framework has its own convention (tests next to the file, `src/test` in Maven or Gradle), follow it and do not move existing tests. Each type gets its own command, so fast ones can run alone.
+Use the location given in the request. If none is given, follow what the project already does, and if there is nothing to follow, ask. Do not impose a layout.
 
 ## Tests that prove something
 

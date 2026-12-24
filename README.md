@@ -13,6 +13,7 @@ Each skill works on its own. Use one, a few or all of them together.
 | [`forge-testing`](skills/forge-testing/SKILL.md) | Tests that can actually fail: unit, property-based, integration, end-to-end, load and mutation |
 | [`forge-style`](skills/forge-style/SKILL.md) | Recommends a visual style: named styles, hybrids and new ones built from layers, with a quality check |
 | [`forge-ux`](skills/forge-ux/SKILL.md) | UI and UX guide: information, components, flows, accessibility and mobile adaptation |
+| [`forge-architecture`](skills/forge-architecture/SKILL.md) | Interviews you, compares architecture options and leaves the decision to you |
 
 More are added one at a time, after review.
 

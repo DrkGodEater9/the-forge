@@ -1,39 +1,83 @@
 # The Forge
 
-Agent Skills that give AI coding assistants clear criteria for building software, activated when a task needs them.
+Agent Skills that give AI coding assistants clear criteria for specs, architecture, design, testing and docs.
 
-Each skill works on its own. Use one, a few or all of them together.
+![Eight visual styles applied to the same sample screen by forge-style](docs/images/style-showcase.png)
 
-## Skills
+*Sample output of `forge-style`: the same screen and palette in eight of its styles.*
 
-| Skill | What it does |
-|---|---|
-| [`forge-readme`](skills/forge-readme/SKILL.md) | Writes or audits a README: scans the project, states what it does up front and documents setup in full |
-| [`forge-spec`](skills/forge-spec/SKILL.md) | Spec-driven development sized to risk, with acceptance checks for every requirement |
-| [`forge-testing`](skills/forge-testing/SKILL.md) | Tests that can actually fail: unit, property-based, integration, end-to-end, load and mutation |
-| [`forge-style`](skills/forge-style/SKILL.md) | Shows every visual style as previews in your product's colors, and keeps designs from looking generic |
-| [`forge-ux`](skills/forge-ux/SKILL.md) | UI and UX guide: information, components, flows, accessibility and mobile adaptation |
-| [`forge-architecture`](skills/forge-architecture/SKILL.md) | Interviews you, compares architecture options and leaves the decision to you |
+For developers who want their assistant to ask, suggest and check before it settles for the first answer. Each skill works on its own: use one, a few or all of them.
 
-More are added one at a time, after review.
-
-## Requirements
-
-- [Git](https://git-scm.com/downloads)
-- One of:
-  - [Claude Code](https://code.claude.com), to install as a plugin
-  - A tool that reads skills from `~/.agents/skills`, plus a POSIX shell (on Windows, Git Bash)
-
-## Installation
-
-### Claude Code
-
-Run these inside a session:
+**Quick start in Claude Code:**
 
 ```
 /plugin marketplace add DrkGodEater9/the-forge
 /plugin install forge@the-forge
 ```
+
+## Contents
+
+- [Skills](#skills)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Updating and uninstalling](#updating-and-uninstalling)
+- [Troubleshooting](#troubleshooting)
+- [Contributing](#contributing)
+
+## Skills
+
+| Skill | Use it to | What you get |
+|---|---|---|
+| [`forge-readme`](skills/forge-readme/SKILL.md) | Write or audit a README | Purpose up front, setup written out in full, nothing invented |
+| [`forge-spec`](skills/forge-spec/SKILL.md) | Agree on a change before coding it | A spec sized to the risk, with acceptance checks for every requirement |
+| [`forge-architecture`](skills/forge-architecture/SKILL.md) | Start or rethink a system | An interview, two or three options with their costs, and your decision recorded if you want |
+| [`forge-testing`](skills/forge-testing/SKILL.md) | Test something | Tests that can fail: unit, property-based, integration, end-to-end, load and mutation |
+| [`forge-style`](skills/forge-style/SKILL.md) | Choose a look | A page previewing every style in your product's colors, and a check against generic design |
+| [`forge-ux`](skills/forge-ux/SKILL.md) | Organize an interface | Guidance on hierarchy, components, forms, accessibility and mobile |
+
+## Requirements
+
+For Claude Code:
+
+- [Claude Code](https://code.claude.com), in the terminal or the VS Code extension
+- [Git](https://git-scm.com/downloads), used to fetch the repository
+
+For other tools:
+
+- A tool that reads Agent Skills from a folder such as `~/.agents/skills`
+- [Git](https://git-scm.com/downloads)
+- A POSIX shell (on Windows, Git Bash)
+
+There is nothing to configure: no accounts, keys or environment files.
+
+## Installation
+
+### Claude Code, in a terminal session
+
+Run inside a session:
+
+```
+/plugin marketplace add DrkGodEater9/the-forge
+/plugin install forge@the-forge
+/reload-plugins
+```
+
+From your system shell instead:
+
+```
+claude plugin marketplace add DrkGodEater9/the-forge
+claude plugin install forge@the-forge
+```
+
+### Claude Code, in VS Code
+
+1. Type `/plugins` in the chat box.
+2. Under **Marketplaces**, add `DrkGodEater9/the-forge`.
+3. Under **Plugins**, install `forge` and choose the scope. The user scope makes it available in all your projects.
+4. Start a new conversation.
+
+It worked when typing `/forge` lists the six skills.
 
 ### Other tools
 
@@ -43,13 +87,19 @@ cd the-forge
 ./install.sh
 ```
 
-The script prints how many skills it installed and where. It copies them to `~/.agents/skills`, replacing earlier copies with the same name. To install only some skills, name them:
+The script copies the skills to `~/.agents/skills`, replacing earlier copies with the same name, and ends with:
 
 ```
-./install.sh forge-readme
+Installed 6 skills in /home/you/.agents/skills
 ```
 
-To install somewhere else:
+Install only some:
+
+```
+./install.sh forge-style forge-ux
+```
+
+Install somewhere else, for example where your tool looks for skills:
 
 ```
 SKILLS_DIR=path/to/skills ./install.sh
@@ -57,24 +107,47 @@ SKILLS_DIR=path/to/skills ./install.sh
 
 ## Usage
 
-Ask for the task in plain words and the matching skill activates. For example:
+In Claude Code, name the skill and say what you want:
 
 ```
-Audit the README of this project and tell me what is missing.
+/forge:forge-readme audit the README of this project
+/forge:forge-spec I want to add sign-in with Google
+/forge:forge-architecture I am starting a booking app
+/forge:forge-testing test the cart and put the tests in tests/
+/forge:forge-style show me the styles for this app
+/forge:forge-ux make this table work on a phone
 ```
 
-## Updating
+A skill can also activate on its own when you ask for its task in plain words.
 
-In Claude Code, update the marketplace and the plugin from `/plugin`. For other tools:
+In other tools, naming the skill in your message is the portable way:
 
 ```
-git pull
-./install.sh
+Use forge-architecture: I am starting a booking app
 ```
 
-## Adding a skill
+## Updating and uninstalling
+
+| Where | Update | Uninstall |
+|---|---|---|
+| Claude Code | `claude plugin marketplace update the-forge`, then `claude plugin update forge@the-forge` | `claude plugin uninstall forge@the-forge` |
+| Other tools | `git pull`, then `./install.sh` | Delete the `forge-*` folders from your skills folder |
+
+Restart the session after updating.
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `/forge` does not list the six skills | Reload plugins or start a new conversation, then check `claude plugin list` |
+| Only a `/forge-something` without the `forge:` prefix appears | That is a separate copy saved elsewhere, not this plugin. Install the plugin and remove the old copy |
+| An old version keeps running | Run both update commands above and restart |
+| `Unknown skill: name` from the script | Use a folder name from `skills/` |
+
+## Contributing
 
 - One folder per skill in `skills/`, named `forge-<topic>`, with a `SKILL.md`.
-- A skill never requires another one. It may work alongside others.
+- A skill never requires another one.
 - Nothing in a skill depends on a specific assistant.
-- Add a line only for a failure that matters. Remove what the model already does well.
+- Add a line only for a failure that matters.
+- Raise the version in `.claude-plugin/plugin.json`, then check with `claude plugin validate .`

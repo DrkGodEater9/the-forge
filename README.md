@@ -24,6 +24,7 @@ For developers who want their assistant to ask, suggest and check before it sett
 - [Updating and uninstalling](#updating-and-uninstalling)
 - [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
+- [License](#license)
 
 ## Skills
 
@@ -151,3 +152,7 @@ Restart the session after updating.
 - Nothing in a skill depends on a specific assistant.
 - Add a line only for a failure that matters.
 - Raise the version in `.claude-plugin/plugin.json`, then check with `claude plugin validate .`
+
+## License
+
+[MIT](LICENSE)
